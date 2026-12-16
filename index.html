@@ -386,7 +386,7 @@
     { id: 'hinge', name: 'Hinge', note: 'Hamstrings and glutes, hip-led', color: '--plate-blue', lifts: ['rdl', 'hip-thrust', 'suitcase-deadlift'] },
     { id: 'hpush', name: 'Horizontal Push', note: 'Chest, shoulders, triceps', color: '--plate-yellow', lifts: ['bench', 'db-bench', 'incline-db', 'cg-bench'] },
     { id: 'vpush', name: 'Vertical Push', note: 'Shoulders and triceps overhead', color: '--plate-green', lifts: ['ohp', 'seated-db-press', 'push-press', 'arnold-press'] },
-    { id: 'hpull', name: 'Horizontal Pull', note: 'Upper back and rear delts', color: '--plate-white', lifts: ['bb-row', 'cs-row', 'ring-row', 'one-arm-row'] },
+    { id: 'hpull', name: 'Horizontal Pull', note: 'Upper back and rear delts', color: '--plate-white', lifts: ['bb-row', 'cs-row', 'ring-row', 'one-arm-row', 'meadows-row'] },
     { id: 'vpull', name: 'Vertical Pull', note: 'Lats and biceps', color: '--plate-black', lifts: ['pullup', 'chinup'] }
   ];
 
@@ -411,10 +411,11 @@
     'cs-row': { name: 'Chest-Supported Row', kind: 'db', sets: 3, inc: 5 },
     'ring-row': { name: 'Ring Row', kind: 'bw', sets: 3, inc: 5 },
     'one-arm-row': { name: 'One-Arm Dumbbell Row', kind: 'db', sets: 3, inc: 5 },
+    'meadows-row': { name: 'Meadows Row', kind: 'me', sets: 3, inc: 5 },
     'pullup': { name: 'Pull-Up', kind: 'bw', sets: 3, inc: 5 },
     'chinup': { name: 'Chin-Up', kind: 'bw', sets: 3, inc: 5 }
   };
-  var KINDS = { bb: 'Barbell', tb: 'Trap bar', db: 'Dumbbells, per hand', mc: 'Machine or cable', bw: 'Bodyweight plus load', lm: 'Landmine', kb: 'One dumbbell or kettlebell' };
+  var KINDS = { bb: 'Barbell', tb: 'Trap bar', db: 'Dumbbells, per hand', mc: 'Machine or cable', bw: 'Bodyweight plus load', lm: 'Landmine', me: 'Barbell end in a corner, plates only', kb: 'One dumbbell or kettlebell' };
   var PLATE_KINDS = ['bb', 'tb'];
   var PLATES = { lb: [45, 35, 25, 10, 5, 2.5], kg: [25, 20, 15, 10, 5, 2.5, 1.25] };
   var BAR = { lb: 15, kg: 7 };
@@ -484,6 +485,7 @@
     'cs-row': [['Mid back', 'Lats'], ['Rear delts', 'Biceps', 'Forearms']],
     'ring-row': [['Lats', 'Mid back'], ['Rear delts', 'Biceps', 'Core', 'Forearms']],
     'one-arm-row': [['Lats', 'Mid back'], ['Rear delts', 'Biceps', 'Obliques', 'Forearms']],
+    'meadows-row': [['Lats', 'Mid back'], ['Rear delts', 'Biceps', 'Forearms', 'Obliques']],
     'pullup': [['Lats'], ['Biceps', 'Mid back', 'Rear delts', 'Forearms', 'Core']],
     'chinup': [['Lats', 'Biceps'], ['Mid back', 'Rear delts', 'Forearms', 'Core']]
   };
@@ -1146,7 +1148,7 @@
     if (!last) tip = 'Choose a weight you can move for ' + RANGE + ' reps with steady control on every set.';
     else if (last.w === e.w) tip = 'Last time at this weight: ' + last.r.join(' · ') + '.';
     else tip = 'New weight. Aim for ' + REP_MIN + ' or more reps on every set.';
-    var sub = e.sets + ' sets × ' + RANGE + ' reps' + (L.kind === 'db' ? ' · each hand' : (L.kind === 'bw' ? ' · added weight' : ''));
+    var sub = e.sets + ' sets × ' + RANGE + ' reps' + (L.kind === 'db' ? ' · each hand' : L.kind === 'me' ? ' · each arm' : (L.kind === 'bw' ? ' · added weight' : ''));
 
     var plat = plateau(id) ?
       '<div class="plat-note"><span><b>Plateau.</b> No new best in the last 4 sessions. A different variation can restart progress while the joints get a change of angle.</span>' +
